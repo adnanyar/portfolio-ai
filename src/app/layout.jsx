@@ -1,0 +1,41 @@
+import { Unbounded, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import Header from "@/components/layout/Header";
+import SmoothScroll from "@/components/providers/SmoothScroll";
+import "./globals.css";
+
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  variable: "--font-ibm-plex-sans",
+  subsets: ["latin"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+export const metadata = {
+  title: "Adnan Yar — Fullstack Developer",
+  description: "Software built to actually ship.",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html
+      lang="en"
+      className={`${unbounded.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col font-sans">
+        <SmoothScroll>
+          <Header />
+          <main className="flex-1">{children}</main>
+        </SmoothScroll>
+      </body>
+    </html>
+  );
+}
