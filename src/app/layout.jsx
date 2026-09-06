@@ -1,5 +1,6 @@
 import { Unbounded, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }) {
         <SmoothScroll>
           <Header />
           <main className="flex-1">{children}</main>
+          <Footer />
         </SmoothScroll>
       </body>
     </html>

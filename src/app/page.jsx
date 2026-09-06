@@ -5,6 +5,7 @@ import Skills from "@/components/home/Skills";
 import Process from "@/components/home/Process";
 import About from "@/components/home/About";
 import WhyMe from "@/components/home/WhyMe";
+import Faq from "@/components/home/Faq";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Process />
       <About />
       <WhyMe />
+      <Faq />
     </>
   );
 }
