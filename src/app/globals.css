@@ -51,7 +51,8 @@ h5 {
 
 p,
 li,
-a {
+a,
+button {
   font-size: 14px;
 }
 
@@ -173,4 +174,160 @@ small {
 
 .animate-scroll-cue {
   animation: scroll-cue 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Project-wide treatment for interactive text. The label is painted by a
+   two-stop gradient twice the width of the element and clipped to the glyphs,
+   so sliding it sideways wipes the accent across from left to right.
+
+   Only for elements whose background is the text itself — background-clip
+   would also clip a real background off a filled button. Override the colours
+   per use with the custom properties, e.g. [--wipe-base:var(--muted)]. */
+.text-wipe {
+  --wipe-base: var(--text);
+  --wipe-accent: var(--primary);
+  --wipe-duration: 0.45s;
+
+  background-image: linear-gradient(
+    to right,
+    var(--wipe-accent) 50%,
+    var(--wipe-base) 50%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  transition: background-position var(--wipe-duration)
+    cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Selected states stay filled once the pointer leaves. */
+.text-wipe:hover,
+.text-wipe:focus-visible,
+.text-wipe[aria-pressed="true"],
+.text-wipe[aria-current]:not([aria-current="false"]),
+.text-wipe[data-active="true"] {
+  background-position: 0 0;
+}
+
+/* The underline would inherit the transparent text colour, so it needs its
+   own. */
+.text-wipe:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--wipe-accent);
+  text-underline-offset: 4px;
+}
+
+@keyframes skill-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-skill-swap {
+  animation: skill-swap 0.45s ease-out both;
+}
+
+@keyframes skill-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-skill-reveal {
+  animation: skill-reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Each word sits in an overflow-hidden span, so sliding the inner span up from
+   below its own baseline makes the word rise into the mask. */
+@keyframes word-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-word-rise {
+  animation: word-rise 0.65s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+/* Doubles as the autoplay countdown: the same two-stop gradient trick as
+   .text-wipe, driven by a timed animation instead of hover. The unfilled part
+   of the glyphs keeps --number-base, so the digits stay legible throughout.
+   Duration is set inline to stay in step with the carousel. */
+@keyframes number-fill {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.animate-number-fill {
+  --number-fill: var(--primary);
+  --number-base: color-mix(in oklab, var(--text) 20%, transparent);
+
+  background-image: linear-gradient(
+    to right,
+    var(--number-fill) 50%,
+    var(--number-base) 50%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: number-fill linear both;
+}
+
+@keyframes skill-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-skill-progress {
+  transform-origin: left;
+  animation: skill-progress linear both;
+}
+
+.process-swiper .swiper-slide {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-skill-swap,
+  .animate-skill-reveal,
+  .animate-word-rise,
+  .animate-number-fill,
+  .animate-skill-progress {
+    animation: none;
+  }
+
+  /* Without the animation the gradient would sit on its unfilled half. */
+  .animate-number-fill {
+    background-position: 0 0;
+  }
+
+  .text-wipe {
+    transition: none;
+  }
 }
