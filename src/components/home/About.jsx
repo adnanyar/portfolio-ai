@@ -33,7 +33,7 @@ export default function About() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 items-start gap-10 md:mt-[3.5vw] md:grid-cols-2 md:gap-[4vw]">
-                <div>
+                <div className="sticky top-[20%]">
                     <h2 className="font-display font-bold uppercase leading-[1.05]">
                         <span className="block text-text">Hey, I am</span>
                         <span className="block text-primary">

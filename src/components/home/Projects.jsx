@@ -1,46 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
+import { getProjects } from "@/data/projects";
 
 const ROW_SIZE = 3;
 
 export default function Projects() {
-    const projects = [
-        {
-            title: "Project 1",
-            image:
-                "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/Project-card%20(5).png",
-            stack: ["Next.js", "TypeScript", "Tailwind"],
-        },
-        {
-            title: "Project 2",
-            image:
-                "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/Project-card%20(5).png",
-            stack: ["React", "Node.js", "MongoDB"],
-        },
-        {
-            title: "Project 3",
-            image:
-                "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/Project-card%20(5).png",
-            stack: ["Next.js", "Prisma", "PostgreSQL"],
-        },
-        {
-            title: "Project 4",
-            image:
-                "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/Project-card%20(5).png",
-            stack: ["Vue", "Nuxt", "Supabase"],
-        },
-        {
-            title: "Project 5",
-            image:
-                "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/Project-card%20(5).png",
-            stack: ["React", "Firebase", "GSAP"],
-        },
-        {
-            title: "Project 6",
-            image:
-                "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/Project-card%20(5).png",
-            stack: ["Next.js", "Stripe", "Redis"],
-        },
-    ];
+    const projects = getProjects();
 
     const rows = Array.from(
         { length: Math.ceil(projects.length / ROW_SIZE) },
@@ -76,9 +41,9 @@ export default function Projects() {
                         className="flex flex-col gap-3 md:h-[22vw] md:flex-row md:gap-[0.45vw] md:transition-[height] md:duration-500 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:motion-reduce:transition-none md:has-[:hover]:h-[30vw] md:has-focus-visible:h-[30vw]"
                     >
                         {row.map((project) => (
-                            <article
-                                key={project.title}
-                                tabIndex={0}
+                            <Link
+                                key={project.slug}
+                                href={`/projects/${project.slug}`}
                                 className="group relative aspect-4/5 w-full min-w-0 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary md:aspect-auto md:h-full md:grow md:basis-0 md:rounded-[0.6vw] md:transition-[flex-grow] md:duration-500 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:motion-reduce:transition-none md:hover:grow-[1.5] md:focus-visible:grow-[2]"
                             >
                                 <Image
@@ -105,7 +70,7 @@ export default function Projects() {
                                         ))}
                                     </ul>
                                 </div>
-                            </article>
+                            </Link>
                         ))}
                     </div>
                 ))}

@@ -3,7 +3,7 @@ const EMAIL = "andanyar143@gmail.com";
 const SOCIALS = [
     { label: "Github", href: "https://github.com/adnanyar" },
     { label: "Linkedin", href: "https://www.linkedin.com/in/adnanyar" },
-    { label: "Upwork", href: "https://www.upwork.com" },
+    { label: "Upwork", href: "https://www.upwork.com/freelancers/adnanyar?mp_source=share" },
 ];
 
 export default function Footer() {

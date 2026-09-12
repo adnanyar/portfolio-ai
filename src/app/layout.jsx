@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <SmoothScroll>
-          <Header />
+          {/* <Header /> */}
           <main className="flex-1">{children}</main>
           <Footer />
         </SmoothScroll>

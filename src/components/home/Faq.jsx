@@ -134,7 +134,7 @@ export default function Faq() {
                                 >
                                     <span
                                         data-active={isOpen ? "true" : undefined}
-                                        className="text-wipe w-fit font-semibold text-text"
+                                        className="text-wipe w-fit font-semibold text-text md:text-[1.1vw]!"
                                     >
                                         {item.question}
                                     </span>
