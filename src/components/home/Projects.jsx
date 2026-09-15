@@ -4,6 +4,41 @@ import { getProjects } from "@/data/projects";
 
 const ROW_SIZE = 3;
 
+const cardClassName =
+    "group relative aspect-4/5 w-full min-w-0 overflow-hidden rounded-xl md:aspect-auto md:h-full md:grow md:basis-0 md:rounded-[0.6vw] md:transition-[flex-grow] md:duration-400 md:ease-[cubic-bezier(0.34,1.75,0.64,1)] md:motion-reduce:transition-none md:hover:grow-[1.5]";
+
+function ProjectMeta({ project, alwaysVisible = false }) {
+    return (
+        <div
+            className={`pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 md:px-[1.2vw] md:pb-[1.2vw] md:pt-[4vw] ${
+                alwaysVisible
+                    ? "opacity-100"
+                    : "opacity-100 transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100"
+            }`}
+        >
+            {project.comingSoon && (
+                <p className="mb-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-primary md:mb-[0.45vw] md:text-[0.7vw]!">
+                    Under Development
+                </p>
+            )}
+            <h3 className="font-display text-center text-base font-semibold uppercase leading-tight text-text md:text-[1.3vw]!">
+                {project.title}
+            </h3>
+
+            <ul className="mt-2 flex flex-wrap items-center justify-center gap-1.5 md:mt-[0.45vw] md:gap-[0.35vw]">
+                {project.stack.map((tech) => (
+                    <li
+                        key={tech}
+                        className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[10px] tracking-wide text-text md:px-[0.55vw] md:py-[0.15vw] md:text-[0.7vw]!"
+                    >
+                        {tech}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
 export default function Projects() {
     const projects = getProjects();
 
@@ -40,38 +75,39 @@ export default function Projects() {
                         key={rowIndex}
                         className="flex flex-col gap-3 md:h-[22vw] md:flex-row md:gap-[0.45vw] md:transition-[height] md:duration-400 md:ease-[cubic-bezier(0.34,1.75,0.64,1)] md:motion-reduce:transition-none md:has-[:hover]:h-[30vw] md:has-focus-visible:h-[30vw]"
                     >
-                        {row.map((project) => (
-                            <Link
-                                key={project.slug}
-                                href={`/projects/${project.slug}`}
-                                className="group relative aspect-4/5 w-full min-w-0 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary md:aspect-auto md:h-full md:grow md:basis-0 md:rounded-[0.6vw] md:transition-[flex-grow] md:duration-400 md:ease-[cubic-bezier(0.34,1.75,0.64,1)] md:motion-reduce:transition-none md:hover:grow-[1.5] md:focus-visible:grow-[2]"
-                            >
-                                <Image
-                                    src={project.image}
-                                    alt={project.title}
-                                    fill
-                                    sizes="(max-width: 787px) 100vw, 50vw"
-                                    className="object-contain"
-                                />
-
-                                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 opacity-100 transition-opacity duration-500 md:px-[1.2vw] md:pb-[1.2vw] md:pt-[4vw] md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
-                                    <h3 className="font-display text-center text-base font-semibold uppercase leading-tight text-text md:text-[1.3vw]!">
-                                        {project.title}
-                                    </h3>
-
-                                    <ul className="mt-2 flex flex-wrap items-center justify-center gap-1.5 md:mt-[0.45vw] md:gap-[0.35vw]">
-                                        {project.stack.map((tech) => (
-                                            <li
-                                                key={tech}
-                                                className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[10px] tracking-wide text-text md:px-[0.55vw] md:py-[0.15vw] md:text-[0.7vw]!"
-                                            >
-                                                {tech}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </Link>
-                        ))}
+                        {row.map((project) =>
+                            project.comingSoon ? (
+                                <article
+                                    key={project.slug}
+                                    className={`${cardClassName} cursor-default`}
+                                    aria-label={`${project.title}, under development`}
+                                >
+                                    <Image
+                                        src={project.image}
+                                        alt=""
+                                        fill
+                                        sizes="(max-width: 787px) 100vw, 50vw"
+                                        className="object-contain opacity-45"
+                                    />
+                                    <ProjectMeta project={project} alwaysVisible />
+                                </article>
+                            ) : (
+                                <Link
+                                    key={project.slug}
+                                    href={`/projects/${project.slug}`}
+                                    className={`${cardClassName} outline-none focus-visible:ring-2 focus-visible:ring-primary md:focus-visible:grow-2`}
+                                >
+                                    <Image
+                                        src={project.image}
+                                        alt={project.title}
+                                        fill
+                                        sizes="(max-width: 787px) 100vw, 50vw"
+                                        className="object-contain"
+                                    />
+                                    <ProjectMeta project={project} />
+                                </Link>
+                            ),
+                        )}
                     </div>
                 ))}
             </div>

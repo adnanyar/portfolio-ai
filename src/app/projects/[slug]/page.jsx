@@ -8,7 +8,9 @@ import Walkthrough from "@/components/project/Walkthrough";
 import { getProject, getProjects } from "@/data/projects";
 
 export function generateStaticParams() {
-  return getProjects().map((project) => ({ slug: project.slug }));
+  return getProjects()
+    .filter((project) => !project.comingSoon)
+    .map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }) {
