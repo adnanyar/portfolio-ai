@@ -16,7 +16,9 @@ export default function Solves({ project }) {
                 <span className="block text-primary">{headline[1]}</span>
             </h2>
 
-            <ul className="mt-12 grid grid-cols-1 gap-3 md:mt-[4vw] md:grid-cols-5 md:gap-[0.6vw]">
+            <ul
+                className={`mt-12 grid grid-cols-1 gap-3 md:mt-[4vw] md:gap-[0.6vw] ${items.length === 5 ? "md:grid-cols-5" : items.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}
+            >
                 {items.map((item, index) => (
                     <li
                         key={item.title}

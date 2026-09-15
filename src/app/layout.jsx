@@ -2,6 +2,7 @@ import { Unbounded, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/providers/SmoothScroll";
+import Preloader from "@/components/providers/Preloader";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
       className={`${unbounded.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <Preloader />
         <SmoothScroll>
           {/* <Header /> */}
           <main className="flex-1">{children}</main>

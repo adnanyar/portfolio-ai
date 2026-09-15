@@ -38,24 +38,24 @@ export default function Projects() {
                 {rows.map((row, rowIndex) => (
                     <div
                         key={rowIndex}
-                        className="flex flex-col gap-3 md:h-[22vw] md:flex-row md:gap-[0.45vw] md:transition-[height] md:duration-500 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:motion-reduce:transition-none md:has-[:hover]:h-[30vw] md:has-focus-visible:h-[30vw]"
+                        className="flex flex-col gap-3 md:h-[22vw] md:flex-row md:gap-[0.45vw] md:transition-[height] md:duration-400 md:ease-[cubic-bezier(0.34,1.75,0.64,1)] md:motion-reduce:transition-none md:has-[:hover]:h-[30vw] md:has-focus-visible:h-[30vw]"
                     >
                         {row.map((project) => (
                             <Link
                                 key={project.slug}
                                 href={`/projects/${project.slug}`}
-                                className="group relative aspect-4/5 w-full min-w-0 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary md:aspect-auto md:h-full md:grow md:basis-0 md:rounded-[0.6vw] md:transition-[flex-grow] md:duration-500 md:ease-[cubic-bezier(0.22,1,0.36,1)] md:motion-reduce:transition-none md:hover:grow-[1.5] md:focus-visible:grow-[2]"
+                                className="group relative aspect-4/5 w-full min-w-0 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary md:aspect-auto md:h-full md:grow md:basis-0 md:rounded-[0.6vw] md:transition-[flex-grow] md:duration-400 md:ease-[cubic-bezier(0.34,1.75,0.64,1)] md:motion-reduce:transition-none md:hover:grow-[1.5] md:focus-visible:grow-[2]"
                             >
                                 <Image
                                     src={project.image}
                                     alt={project.title}
                                     fill
                                     sizes="(max-width: 787px) 100vw, 50vw"
-                                    className="object-fit"
+                                    className="object-contain"
                                 />
 
                                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/30 to-transparent px-4 pb-4 pt-16 opacity-100 transition-opacity duration-500 md:px-[1.2vw] md:pb-[1.2vw] md:pt-[4vw] md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
-                                    <h3 className="font-display text-center text-base font-semibold uppercase leading-tight text-text md:text-[1.3vw]">
+                                    <h3 className="font-display text-center text-base font-semibold uppercase leading-tight text-text md:text-[1.3vw]!">
                                         {project.title}
                                     </h3>
 

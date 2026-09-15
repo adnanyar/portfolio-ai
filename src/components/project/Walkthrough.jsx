@@ -1,5 +1,12 @@
 import Image from "next/image";
 
+const IMAGEKIT_HOST = "https://ik.imagekit.io/avonpbsnr/";
+
+function walkthroughSrc(src) {
+    if (!src?.startsWith(IMAGEKIT_HOST)) return src;
+    return src.replace(IMAGEKIT_HOST, `${IMAGEKIT_HOST}tr:w-2000/`);
+}
+
 export default function Walkthrough({ project }) {
     const { headline, subtitle, groups } = project.walkthrough;
 
@@ -36,11 +43,11 @@ export default function Walkthrough({ project }) {
                             >
                                 {src ? (
                                     <Image
-                                        src={src}
+                                        src={walkthroughSrc(src)}
                                         alt=""
                                         fill
                                         sizes="(max-width: 787px) 100vw, 50vw"
-                                        className="object-cover object-top max-h-[80%] rounded-[0.7vw]! max-w-[80%] m-auto"
+                                        className="object-cover object-top max-h-[85%] rounded-[0.7vw]! max-w-[90%] m-auto"
                                     />
                                 ) : (
                                     <span

@@ -23,10 +23,22 @@
   --font-mono: var(--font-ibm-plex-mono);
 }
 
+html,
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   background: var(--background);
   color: var(--text);
   font-family: var(--font-ibm-plex-sans), sans-serif;
+  overflow-x: hidden;
 }
 
 h1 {
@@ -333,13 +345,28 @@ small {
   animation: contact-blob 4s ease-in-out infinite;
 }
 
+@keyframes preloader-cursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.preloader-cursor {
+  animation: preloader-cursor 1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-skill-swap,
   .animate-skill-reveal,
   .animate-word-rise,
   .animate-number-fill,
   .animate-skill-progress,
-  .animate-contact-blob {
+  .animate-contact-blob,
+  .preloader-cursor {
     animation: none;
   }
 
