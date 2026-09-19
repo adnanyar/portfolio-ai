@@ -7,7 +7,7 @@ export default function About() {
     return (
         <section
             id="about"
-            className="relative bg-background px-6 py-20 md:px-[2.5vw] md:py-[6vw]"
+            className="relative bg-background px-3 py-20 md:px-[2.5vw] md:py-[6vw]"
         >
             <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-[2vw]">
                 <small className="flex items-center gap-2 font-sans font-semibold text-text md:gap-[0.45vw]">
@@ -33,7 +33,7 @@ export default function About() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 items-start gap-10 md:mt-[3.5vw] md:grid-cols-2 md:gap-[4vw]">
-                <div className="sticky top-[20%]">
+                <div>
                     <h2 className="font-display font-bold uppercase leading-[1.05]">
                         <span className="block text-text">Hey, I am</span>
                         <span className="block text-primary">
@@ -66,8 +66,8 @@ export default function About() {
                     </p>
 
                     <a
-                        href="/resume.pdf"
-                        download
+                        href="/Adnan_Yar_Full_Stack_Engineer.pdf"
+                        download="Adnan_Yar_Full_Stack_Engineer.pdf"
                         className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[2vw] md:gap-[0.55vw] md:px-[1.6vw] md:py-[0.7vw]"
                     >
                         Download My Resume

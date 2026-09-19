@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
+import { BookCallButton } from "@/components/contact/BookCall";
 
 export default function WhyMe() {
     return (
         <section
             id="why-me"
-            className="relative bg-background px-6 py-20 md:px-[2.5vw] md:py-[6vw]"
+            className="relative bg-background px-3 py-0 md:px-[2.5vw] md:py-[6vw]"
         >
             <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-[2vw]">
                 <small className="flex items-center gap-2 font-sans font-semibold text-text md:gap-[0.45vw]">
@@ -30,7 +31,7 @@ export default function WhyMe() {
                 </div>
             </div>
 
-            <h2 className="mt-12 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
+            <h2 className="mt-5 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
                 <span className="block text-muted">Hiring someone</span>
                 <span className="block pl-4 text-muted md:pl-[4vw]">is a risk</span>
                 <span className="block pl-8 text-primary md:pl-[8vw]">
@@ -46,7 +47,7 @@ export default function WhyMe() {
                     <small className="font-sans tracking-[0.18em] text-text uppercase">
                         Adnan Yar*
                     </small>
-                    <p className="mt-6 font-display text-[3.2rem] font-bold leading-none text-text md:mt-[1.6vw] md:text-[4.4vw]!">
+                    <p className="mt-6 font-display text-[3.2rem]! font-bold leading-none text-text md:mt-[1.6vw] md:text-[4.4vw]!">
                         30 +
                     </p>
                     <p className="mt-2 font-display font-semibold text-text md:mt-[0.4vw] md:text-[1.4vw]!">
@@ -138,13 +139,7 @@ export default function WhyMe() {
                     </div>
                     <div>
                         <p>Currently accepting new work — let&apos;s talk.</p>
-                        <Link
-                            href="/#contact"
-                            className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[1.4vw] md:gap-[0.55vw] md:px-[1.4vw] md:py-[0.65vw]"
-                        >
-                            Book a call
-                            <span aria-hidden="true">→</span>
-                        </Link>
+                        <BookCallButton className="mt-6 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[1.4vw] md:gap-[0.55vw] md:px-[1.4vw] md:py-[0.65vw]" />
                     </div>
                 </article>
             </div>

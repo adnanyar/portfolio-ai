@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import Link from "next/link";
+import { BookCallButton } from "@/components/contact/BookCall";
 
 const PORTRAIT =
     "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/image.png_2K_202609060227.jpeg";
@@ -52,7 +52,7 @@ export default function Faq() {
     return (
         <section
             id="faq"
-            className="relative bg-background px-6 py-20 md:px-[2.5vw] md:py-[6vw]"
+            className="relative bg-background px-3 py-20 md:px-[2.5vw] md:py-[6vw]"
         >
             <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-[2vw]">
                 <small className="flex items-center gap-2 font-sans font-semibold text-text md:gap-[0.45vw]">
@@ -77,7 +77,7 @@ export default function Faq() {
                 </div>
             </div>
 
-            <h2 className="font-display font-bold uppercase leading-[1.05]">
+            <h2 className="mt-5  font-display font-bold uppercase leading-[1.05]">
                 <span className="block text-muted">What</span>
                 <span className="block pl-4 text-muted md:pl-[2vw]">
                     you should know
@@ -164,7 +164,7 @@ export default function Faq() {
                 </ul>
             </div>
 
-            <div className="mt-20 flex flex-col gap-10 md:mt-[6vw] md:flex-row md:items-center md:justify-between md:gap-[4vw]">
+            <div className="mt-15 flex flex-col gap-10 md:mt-[6vw] md:flex-row md:items-center md:justify-between md:gap-[4vw]">
                 <div>
                     <small className="font-sans tracking-[0.08em] text-muted uppercase">
                         STILL HAVE QUESTIONS?
@@ -172,13 +172,7 @@ export default function Faq() {
                     <h3 className="mt-4 font-display font-semibold leading-[1.15] text-text md:mt-[1vw] md:max-w-[35vw] md:text-[1.5vw]!">
                         If anything is unclear, we can walk through it together and figure out what makes sense for your project.
                     </h3>
-                    <Link
-                        href="/#contact"
-                        className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[2vw] md:gap-[0.55vw] md:px-[1.6vw] md:py-[0.7vw]"
-                    >
-                        Book a call
-                        <span aria-hidden="true">→</span>
-                    </Link>
+                    <BookCallButton className="mt-8 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[2vw] md:gap-[0.55vw] md:px-[1.6vw] md:py-[0.7vw]" />
                 </div>
 
                 <div className="flex items-center gap-4 md:max-w-[22vw] md:gap-[1vw]">

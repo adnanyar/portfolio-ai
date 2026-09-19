@@ -3,6 +3,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Preloader from "@/components/providers/Preloader";
+import { BookCallProvider } from "@/components/contact/BookCall";
 import "./globals.css";
 
 const unbounded = Unbounded({
@@ -35,9 +36,11 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col font-sans">
         <Preloader />
         <SmoothScroll>
-          {/* <Header /> */}
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <BookCallProvider>
+            {/* <Header /> */}
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </BookCallProvider>
         </SmoothScroll>
       </body>
     </html>

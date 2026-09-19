@@ -1,4 +1,4 @@
-const EMAIL = "andanyar143@gmail.com";
+import { EMAIL } from "@/data/contact";
 
 const SOCIALS = [
     { label: "Github", href: "https://github.com/adnanyar" },
@@ -12,7 +12,7 @@ export default function Footer() {
     return (
         <footer
             id="contact"
-            className="relative overflow-hidden bg-background px-6 pt-20 pb-8 md:px-[2.5vw] md:pt-[6vw] md:pb-[2.5vw]"
+            className="relative overflow-hidden bg-background px-3 pt-0 pb-8 md:px-[2.5vw] md:pt-[6vw] md:pb-[2.5vw]"
         >
             <div
                 className="animate-contact-blob pointer-events-none absolute top-[18%] left-[-10%] h-112 w-md rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--primary)_100%,transparent),transparent_68%)] blur-3xl md:h-[36vw] md:w-[36vw]"
@@ -52,7 +52,7 @@ export default function Footer() {
 
             <a
                 href={`mailto:${EMAIL}`}
-                className="text-wipe relative mt-16 inline-block w-fit font-mono text-[1.35rem] underline decoration-text underline-offset-[0.28em] md:mt-[5vw] md:text-[4vw]! font-medium md:underline-offset-[0.35em]"
+                className="text-wipe relative mt-16 inline-block w-fit font-mono text-[1.35rem]! underline decoration-text underline-offset-[0.28em] md:mt-[5vw] md:text-[4vw]! font-medium md:underline-offset-[0.35em]"
             >
                 {EMAIL}
             </a>

@@ -130,11 +130,14 @@ export default function Skills() {
   const [previousSrc, setPreviousSrc] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [tabsVertical, setTabsVertical] = useState(false);
   // Mirrors revealedSrc so selectSkill can read it without listing it as a
   // dependency, which would restart the autoplay timer on every image load.
   const revealedSrcRef = useRef(null);
   const remainingRef = useRef(AUTOPLAY_MS);
   const panelRef = useRef(null);
+  const tabRefs = useRef({});
+  const tabStripRef = useRef(null);
 
   const activeIndex = SKILLS.findIndex((skill) => skill.id === activeId);
   const active = SKILLS[activeIndex];
@@ -142,22 +145,42 @@ export default function Skills() {
   const isRevealed = revealedSrc === active.image;
   const isCountingDown = isInView && !isPaused;
 
-  const selectSkill = useCallback(
-    (id) => {
-      if (id === activeId) return;
+  const selectSkill = useCallback((id) => {
+    if (id === activeId) return;
 
-      // Fall back to the image already on screen if the incoming one never
-      // finished loading before another tab was clicked.
-      setPreviousSrc((current) => revealedSrcRef.current ?? current);
-      setRevealedSrc(null);
-      setActiveId(id);
-    },
-    [activeId],
-  );
+    // Fall back to the image already on screen if the incoming one never
+    // finished loading before another tab was clicked.
+    setPreviousSrc((current) => revealedSrcRef.current ?? current);
+    setRevealedSrc(null);
+    setActiveId(id);
+  }, [activeId]);
 
   function markRevealed(src) {
     revealedSrcRef.current = src;
     setRevealedSrc(src);
+  }
+
+  function onTabListKeyDown(event) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") {
+      return;
+    }
+
+    event.preventDefault();
+    const last = SKILLS.length - 1;
+    let next = activeIndex;
+
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = last;
+    else if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      next = activeIndex === last ? 0 : activeIndex + 1;
+    } else {
+      next = activeIndex === 0 ? last : activeIndex - 1;
+    }
+
+    selectSkill(SKILLS[next].id);
+    requestAnimationFrame(() => {
+      tabRefs.current[SKILLS[next].id]?.focus();
+    });
   }
 
   // Only run the carousel while the panel is on screen.
@@ -167,12 +190,42 @@ export default function Skills() {
 
     const observer = new IntersectionObserver(
       ([entry]) => setIsInView(entry.isIntersecting),
-      { threshold: 0.3 },
+      { threshold: 0.25 },
     );
 
     observer.observe(panel);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 787px)");
+    const sync = () => setTabsVertical(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  // Keep the active tab visible in the horizontal strip on small screens.
+  useEffect(() => {
+    const tab = tabRefs.current[activeId];
+    const strip = tabStripRef.current;
+    if (!tab || !strip) return;
+
+    const tabLeft = tab.offsetLeft;
+    const tabRight = tabLeft + tab.offsetWidth;
+    const viewLeft = strip.scrollLeft;
+    const viewRight = viewLeft + strip.clientWidth;
+    const pad = 24;
+
+    if (tabLeft < viewLeft + pad) {
+      strip.scrollTo({ left: Math.max(0, tabLeft - pad), behavior: "smooth" });
+    } else if (tabRight > viewRight - pad) {
+      strip.scrollTo({
+        left: tabRight - strip.clientWidth + pad,
+        behavior: "smooth",
+      });
+    }
+  }, [activeId]);
 
   // Give every slide the full duration. Declared above the countdown so its
   // setup runs first when activeIndex changes.
@@ -204,9 +257,9 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative bg-background px-6 py-20 md:px-[2.5vw] md:py-[6vw]"
+      className="relative bg-background px-3 py-20 md:px-[2.5vw] md:py-[6vw]"
     >
-      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-[2vw]">
+      <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-[2vw]">
         <small className="flex items-center gap-2 font-sans font-semibold text-text md:gap-[0.45vw]">
           <span
             className="size-2 shrink-0 bg-primary md:size-[0.45vw]"
@@ -229,10 +282,10 @@ export default function Skills() {
         </div>
       </div>
 
-      <h2 className="mt-12 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
+      <h2 className="mt-5 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
         <span className="block text-muted">Everyone says</span>
         <span className="block pl-3 text-muted md:pl-[4vw]">Full-stack</span>
-        <span className="block pl-6 text-primary md:pl-[8vw]">
+        <span className="block pl-6  text-primary md:pl-[8vw]">
           Few have actually
         </span>
         <span className="block pl-3 text-text md:pl-[4vw]">
@@ -247,35 +300,80 @@ export default function Skills() {
           // pausing on that would stall the carousel until the next click.
           if (event.target.matches(":focus-visible")) setIsPaused(true);
         }}
-        onBlurCapture={() => setIsPaused(false)}
-        className="mt-12 grid grid-cols-1 gap-8 md:mt-[4vw] md:grid-cols-[1fr_2.45fr] md:gap-[2vw]"
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsPaused(false);
+          }
+        }}
+        className="mt-12 grid grid-cols-1 gap-5 md:mt-[4vw] md:grid-cols-[1fr_2.45fr] md:gap-[2vw]"
       >
-        <div className="flex min-w-0 flex-col">
-          <div className="-mx-6 flex gap-4 overflow-x-auto px-6 pb-2 scrollbar-none md:mx-0 md:flex-col md:gap-[0.5vw] md:overflow-visible md:px-0 md:pb-0">
-            {SKILLS.map((skill) => (
-              <button
-                key={skill.id}
-                type="button"
-                aria-pressed={skill.id === activeId}
-                onClick={() => selectSkill(skill.id)}
-                className="text-wipe w-fit shrink-0 cursor-pointer py-1 text-left font-display text-base font-semibold whitespace-nowrap md:py-0 md:whitespace-normal md:text-[1.1vw]!"
-              >
-                {skill.label}
-              </button>
-            ))}
+        {/* `contents` lets tabs / note / panel share one mobile order. */}
+        <div className="contents md:flex md:min-w-0 md:flex-col">
+          <div className="order-1 min-w-0 md:order-0">
+            <div
+              ref={tabStripRef}
+              role="tablist"
+              aria-label="Skill categories"
+              aria-orientation={tabsVertical ? "vertical" : "horizontal"}
+              onKeyDown={onTabListKeyDown}
+              className="relative flex gap-1 overflow-x-auto overscroll-x-contain px-6 pb-3 scrollbar-none snap-x snap-mandatory touch-pan-x md:mx-0 md:flex-col md:gap-[0.35vw] md:overflow-visible md:px-0 md:pb-0 md:snap-none"
+            >
+              {SKILLS.map((skill) => {
+                const isActive = skill.id === activeId;
+
+                return (
+                  <button
+                    key={skill.id}
+                    ref={(node) => {
+                      tabRefs.current[skill.id] = node;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`skill-tab-${skill.id}`}
+                    aria-selected={isActive}
+                    aria-controls="skill-panel"
+                    data-active={isActive ? "true" : undefined}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => selectSkill(skill.id)}
+                    className="text-wipe snap-start w-fit shrink-0 cursor-pointer px-1 py-2.5 text-left font-display text-base font-semibold whitespace-nowrap md:px-0 md:py-[0.2vw] md:whitespace-normal md:text-[1.1vw]!"
+                  >
+                    {skill.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              className="h-0.5 w-full overflow-hidden rounded-full bg-border md:hidden"
+              aria-hidden="true"
+            >
+              <div
+                key={active.id}
+                className="animate-skill-progress h-full w-full bg-primary"
+                style={{
+                  animationDuration: `${AUTOPLAY_MS}ms`,
+                  animationPlayState: isCountingDown ? "running" : "paused",
+                }}
+              />
+            </div>
           </div>
 
           <p
             key={active.id}
-            className="animate-skill-swap mt-8 leading-relaxed font-sans text-muted md:mt-auto"
+            className="animate-skill-swap order-3 mt-1 text-sm leading-relaxed font-sans text-muted md:order-0 md:mt-auto md:text-[1vw]!"
           >
             {active.note}
           </p>
         </div>
 
-        <div className="relative min-w-0 overflow-hidden rounded-lg bg-card md:grid md:grid-cols-[1.7fr_1fr] md:overflow-visible md:rounded-none">
+        <div
+          id="skill-panel"
+          role="tabpanel"
+          aria-labelledby={`skill-tab-${active.id}`}
+          className="order-2 min-w-0 overflow-hidden rounded-xl bg-card md:order-0 md:grid md:grid-cols-[1.7fr_1fr] md:overflow-visible md:rounded-none"
+        >
           <div className="relative min-w-0">
-            <div className="relative aspect-4/3 w-full md:aspect-auto md:h-[35vw]">
+            <div className="relative aspect-5/4 w-full sm:aspect-4/3 md:aspect-auto md:h-[35vw]">
               <div className="absolute inset-0 overflow-hidden">
                 {previousSrc && previousSrc !== active.image ? (
                   <Image
@@ -302,19 +400,19 @@ export default function Skills() {
                 />
 
                 <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-card via-card/40 to-transparent md:hidden"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-card via-card/55 to-transparent md:hidden"
                   aria-hidden="true"
                 />
               </div>
 
-              <h2
+              <h3
                 key={`${active.id}-title`}
-                className="pointer-events-none absolute bottom-4 left-4 z-10 max-w-48 font-display text-[1.35rem] font-semibold leading-[1.1] text-text md:bottom-[40%] md:left-[-3.5vw] md:max-w-[10em] md:text-[3.5vw]!"
+                className="pointer-events-none absolute bottom-4 left-4 z-10 max-w-[min(14rem,72%)] font-display text-[1.25rem] font-semibold leading-[1.1] text-text sm:text-[1.45rem] md:bottom-[40%] md:left-[-3.5vw] md:max-w-[10em] md:text-[3.5vw]!"
               >
                 {active.title.split(" ").map((word, index) => (
                   <span
                     key={`${word}-${index}`}
-                    className="mr-[0.25em] inline-block overflow-hidden pb-[0.12em] mb-[-0.12em] align-bottom last:mr-0"
+                    className="mr-[0.25em] mb-[-0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom last:mr-0"
                   >
                     <span
                       className="animate-word-rise inline-block"
@@ -324,17 +422,17 @@ export default function Skills() {
                     </span>
                   </span>
                 ))}
-              </h2>
+              </h3>
             </div>
 
             <ul
               key={`${active.id}-stack`}
-              className="animate-skill-swap relative z-10 flex flex-wrap gap-y-1.5 px-4 py-3 md:pointer-events-none md:absolute md:inset-x-auto md:bottom-[1.2vw] md:left-auto md:right-[1.2vw] md:w-2/5 md:px-0 md:py-0 md:justify-end md:gap-y-[0.4vw]"
+              className="animate-skill-swap relative z-10 flex flex-wrap gap-y-1.5 px-4 py-3 md:pointer-events-none md:absolute md:inset-x-auto md:bottom-[1.2vw] md:left-auto md:right-[1.2vw] md:w-2/5 md:justify-end md:gap-y-[0.4vw] md:px-0 md:py-0"
             >
               {active.stack.map((tech) => (
                 <li
                   key={tech}
-                  className="-ml-2 rounded-full border border-muted bg-[#1B1712]/60 px-2 py-0.5 font-mono text-[10px] text-text backdrop-blur-sm first:ml-0 md:ml-[-0.4vw] md:px-[0.7vw] md:py-[0.2vw] md:text-[0.75vw]! md:first:ml-0"
+                  className="-ml-2 rounded-full border border-muted bg-[#1B1712]/60 px-2.5 py-1 font-mono text-[10px]! text-text backdrop-blur-sm first:ml-0 md:ml-[-0.4vw] md:px-[0.7vw] md:py-[0.2vw] md:text-[0.75vw]! md:first:ml-0"
                 >
                   {tech}
                 </li>
@@ -342,10 +440,10 @@ export default function Skills() {
             </ul>
           </div>
 
-          <div className="flex flex-col p-4 pt-0 md:p-[1.2vw]">
+          <div className="flex flex-col gap-6 p-4 pt-1 md:gap-0 md:p-[1.2vw]">
             <ul
               key={`${active.id}-capabilities`}
-              className="animate-skill-swap space-y-2 md:space-y-[0.6vw]"
+              className="animate-skill-swap space-y-2.5 md:space-y-[0.6vw]"
             >
               {active.capabilities.map((capability) => (
                 <li
@@ -357,9 +455,9 @@ export default function Skills() {
               ))}
             </ul>
 
-            <h2
+            <p
               key={`${active.id}-number`}
-              className="animate-number-fill mt-6 self-end font-display text-5xl font-bold leading-none md:mt-auto md:text-[5.5vw]!"
+              className="animate-number-fill mt-2 self-end font-display text-4xl font-bold leading-none sm:text-5xl md:mt-auto md:text-[5.5vw]!"
               style={{
                 animationDuration: `${AUTOPLAY_MS}ms`,
                 animationPlayState: isCountingDown ? "running" : "paused",
@@ -367,7 +465,7 @@ export default function Skills() {
               aria-hidden="true"
             >
               {number}
-            </h2>
+            </p>
           </div>
         </div>
       </div>
