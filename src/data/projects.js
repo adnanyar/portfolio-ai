@@ -97,7 +97,7 @@ const PROJECTS = [
         tags: ["Marketplace / Ghana", "Monorepo", "Fullstack"],
         image:
             "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/project-5/soma-cover.png",
-        stack: ["Expo","React Native", "Supabase", "Tailwind CSS", "Next.js", "Koa", "Socket.IO", "MongoDB"],
+        stack: ["Expo","React Native", "Supabase", "Next.js", "Koa", "Socket.IO", "MongoDB"],
         overview: {
             heading: "Four apps, one marketplace",
             body: "I built SOMA as a monorepo — Expo for iOS, Android, and web; a Next.js ops panel; a Koa API; and a dedicated Socket.IO process. Customers, helpers, sellers, and staff share one account model and talk over HTTP plus realtime.",

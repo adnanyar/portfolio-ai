@@ -231,11 +231,11 @@ export default function Skills() {
 
       <h2 className="mt-12 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
         <span className="block text-muted">Everyone says</span>
-        <span className="block pl-4 text-muted md:pl-[4vw]">Full-stack</span>
-        <span className="block pl-8 text-primary md:pl-[8vw]">
+        <span className="block pl-3 text-muted md:pl-[4vw]">Full-stack</span>
+        <span className="block pl-6 text-primary md:pl-[8vw]">
           Few have actually
         </span>
-        <span className="block pl-4 text-text md:pl-[4vw]">
+        <span className="block pl-3 text-text md:pl-[4vw]">
           Mastered every layer
         </span>
       </h2>
@@ -250,23 +250,19 @@ export default function Skills() {
         onBlurCapture={() => setIsPaused(false)}
         className="mt-12 grid grid-cols-1 gap-8 md:mt-[4vw] md:grid-cols-[1fr_2.45fr] md:gap-[2vw]"
       >
-        <div className="flex flex-col">
-          <div className="-mx-6 flex gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:flex-col md:gap-[0.5vw] md:overflow-visible md:px-0 md:pb-0">
-            {SKILLS.map((skill) => {
-              const isActive = skill.id === activeId;
-
-              return (
-                <button
-                  key={skill.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => selectSkill(skill.id)}
-                  className="text-wipe w-fit shrink-0 cursor-pointer text-left font-display font-semibold whitespace-nowrap md:whitespace-normal text-[1.1vw]!"
-                >
-                  {skill.label}
-                </button>
-              );
-            })}
+        <div className="flex min-w-0 flex-col">
+          <div className="-mx-6 flex gap-4 overflow-x-auto px-6 pb-2 scrollbar-none md:mx-0 md:flex-col md:gap-[0.5vw] md:overflow-visible md:px-0 md:pb-0">
+            {SKILLS.map((skill) => (
+              <button
+                key={skill.id}
+                type="button"
+                aria-pressed={skill.id === activeId}
+                onClick={() => selectSkill(skill.id)}
+                className="text-wipe w-fit shrink-0 cursor-pointer py-1 text-left font-display text-base font-semibold whitespace-nowrap md:py-0 md:whitespace-normal md:text-[1.1vw]!"
+              >
+                {skill.label}
+              </button>
+            ))}
           </div>
 
           <p
@@ -277,55 +273,63 @@ export default function Skills() {
           </p>
         </div>
 
-        <div className="relative grid grid-cols-1 md:grid-cols-[1.7fr_1fr] bg-card">
-          <div className="relative">
-            <div className="relative aspect-4/3 w-full overflow-hidden md:aspect-auto md:h-[35vw]">
-              {previousSrc && previousSrc !== active.image ? (
+        <div className="relative min-w-0 overflow-hidden rounded-lg bg-card md:grid md:grid-cols-[1.7fr_1fr] md:overflow-visible md:rounded-none">
+          <div className="relative min-w-0">
+            <div className="relative aspect-4/3 w-full md:aspect-auto md:h-[35vw]">
+              <div className="absolute inset-0 overflow-hidden">
+                {previousSrc && previousSrc !== active.image ? (
+                  <Image
+                    src={previousSrc}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 787px) 100vw, 45vw"
+                    className="object-cover"
+                  />
+                ) : null}
+
                 <Image
-                  src={previousSrc}
-                  alt=""
-                  aria-hidden="true"
+                  key={active.image}
+                  src={active.image}
+                  alt={active.title}
                   fill
                   sizes="(max-width: 787px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              ) : null}
-
-              <Image
-                key={active.image}
-                src={active.image}
-                alt={active.title}
-                fill
-                sizes="(max-width: 787px) 100vw, 45vw"
-                onLoad={() => markRevealed(active.image)}
-                onError={() => markRevealed(active.image)}
-                className={`object-cover ${isRevealed ? "animate-skill-reveal" : "opacity-0"
+                  onLoad={() => markRevealed(active.image)}
+                  onError={() => markRevealed(active.image)}
+                  className={`object-cover ${
+                    isRevealed ? "animate-skill-reveal" : "opacity-0"
                   }`}
-              />
-            </div>
+                />
 
-            <h2
-              key={`${active.id}-title`}
-              className="pointer-events-none absolute bottom-[30%] left-4 max-w-[10em] font-display font-semibold leading-[1.1] text-text md:left-[-3.5vw] md:bottom-[40%]"
-            >
-              {active.title.split(" ").map((word, index) => (
-                <span
-                  key={`${word}-${index}`}
-                  className="mr-[0.25em] inline-block overflow-hidden pb-[0.12em] mb-[-0.12em] align-bottom last:mr-0"
-                >
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-card via-card/40 to-transparent md:hidden"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <h2
+                key={`${active.id}-title`}
+                className="pointer-events-none absolute bottom-4 left-4 z-10 max-w-48 font-display text-[1.35rem] font-semibold leading-[1.1] text-text md:bottom-[40%] md:left-[-3.5vw] md:max-w-[10em] md:text-[3.5vw]!"
+              >
+                {active.title.split(" ").map((word, index) => (
                   <span
-                    className="animate-word-rise inline-block"
-                    style={{ animationDelay: `${index * 0.08}s` }}
+                    key={`${word}-${index}`}
+                    className="mr-[0.25em] inline-block overflow-hidden pb-[0.12em] mb-[-0.12em] align-bottom last:mr-0"
                   >
-                    {word}
+                    <span
+                      className="animate-word-rise inline-block"
+                      style={{ animationDelay: `${index * 0.08}s` }}
+                    >
+                      {word}
+                    </span>
                   </span>
-                </span>
-              ))}
-            </h2>
+                ))}
+              </h2>
+            </div>
 
             <ul
               key={`${active.id}-stack`}
-              className="animate-skill-swap pointer-events-none absolute inset-x-4 bottom-4 flex flex-wrap justify-end gap-y-1.5 md:bottom-[1.2vw] md:left-auto md:right-[1.2vw] md:w-2/5 md:gap-y-[0.4vw]"
+              className="animate-skill-swap relative z-10 flex flex-wrap gap-y-1.5 px-4 py-3 md:pointer-events-none md:absolute md:inset-x-auto md:bottom-[1.2vw] md:left-auto md:right-[1.2vw] md:w-2/5 md:px-0 md:py-0 md:justify-end md:gap-y-[0.4vw]"
             >
               {active.stack.map((tech) => (
                 <li
@@ -338,7 +342,7 @@ export default function Skills() {
             </ul>
           </div>
 
-          <div className="flex flex-col md:p-[1.2vw]">
+          <div className="flex flex-col p-4 pt-0 md:p-[1.2vw]">
             <ul
               key={`${active.id}-capabilities`}
               className="animate-skill-swap space-y-2 md:space-y-[0.6vw]"
@@ -346,7 +350,7 @@ export default function Skills() {
               {active.capabilities.map((capability) => (
                 <li
                   key={capability}
-                  className="text-xs leading-snug text-text md:text-[1vw]! font-sans"
+                  className="font-sans text-sm leading-snug text-text md:text-[1vw]!"
                 >
                   {capability}
                 </li>
@@ -355,7 +359,7 @@ export default function Skills() {
 
             <h2
               key={`${active.id}-number`}
-              className="animate-number-fill mt-8 self-end font-display font-bold leading-none md:mt-auto md:text-[5.5vw]!"
+              className="animate-number-fill mt-6 self-end font-display text-5xl font-bold leading-none md:mt-auto md:text-[5.5vw]!"
               style={{
                 animationDuration: `${AUTOPLAY_MS}ms`,
                 animationPlayState: isCountingDown ? "running" : "paused",
