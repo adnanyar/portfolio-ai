@@ -11,7 +11,7 @@ export default function Walkthrough({ project }) {
     const { headline, subtitle, groups } = project.walkthrough;
 
     return (
-        <section className="relative bg-background px-6 py-20 md:px-[2.5vw] md:py-[6vw]">
+        <section className="relative bg-background px-3 py-20 md:px-[2.5vw] md:py-[4vw]">
             <small className="flex items-center gap-2 font-sans font-semibold text-text md:gap-[0.45vw]">
                 <span
                     className="size-2 shrink-0 bg-primary md:size-[0.45vw]"
@@ -20,7 +20,7 @@ export default function Walkthrough({ project }) {
                 Walkthrough
             </small>
 
-            <h2 className="mt-12 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
+            <h2 className="mt-5 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
                 <span className="block text-muted">{headline[0]}</span>
                 <span className="block text-primary">{headline[1]}</span>
             </h2>
@@ -39,7 +39,7 @@ export default function Walkthrough({ project }) {
                         {group.images.map((src, index) => (
                             <li
                                 key={`${group.title}-${index}`}
-                                className="relative overflow-hidden min-h-[30vw] w-full rounded-lg bg-card border border-border md:rounded-[0.6vw]"
+                                className="relative overflow-hidden min-h-[240px] lg:min-h-[30vw] w-full rounded-lg bg-card border border-border md:rounded-[0.6vw]"
                             >
                                 {src ? (
                                     <Image

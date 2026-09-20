@@ -2,7 +2,7 @@ export default function Problem({ project }) {
     const { kicker, headline, summary, details } = project.problem;
 
     return (
-        <section className="relative bg-background px-6 py-20 md:px-[2.5vw] md:py-[6vw]">
+        <section className="relative bg-background px-3 py-0 md:px-[2.5vw] md:py-[6vw]">
             <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-[2vw]">
                 <small className="flex items-center gap-2 font-sans font-semibold text-text md:gap-[0.45vw]">
                     <span
@@ -26,13 +26,13 @@ export default function Problem({ project }) {
                 </div>
             </div>
 
-            <h2 className="mt-12 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
+            <h2 className="mt-5 font-display font-bold uppercase leading-[1.05] md:mt-[3.5vw]">
                 <span className="block text-muted">{headline[0]}</span>
                 <span className="block text-primary">{headline[1]}</span>
             </h2>
 
-            <div className="mt-12 grid grid-cols-1 items-start gap-8 md:mt-[4vw] md:grid-cols-2 md:gap-[4vw]">
-                <p className="font-semibold text-text md:text-[1.4vw]! max-w-[80%]">{summary}</p>
+            <div className="mt-7 grid grid-cols-1 items-start gap-8 md:mt-[4vw] md:grid-cols-2 md:gap-[4vw]">
+                <p className="font-semibold text-text md:text-[1.4vw]! lg:max-w-[80%]">{summary}</p>
 
                 <div className="space-y-4 leading-relaxed text-muted md:space-y-[1.1vw]">
                     {details.map((paragraph) => (

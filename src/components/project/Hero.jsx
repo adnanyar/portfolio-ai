@@ -23,7 +23,7 @@ export default function ProjectHero({ project }) {
                 />
             </div>
 
-            <div className="relative z-10 flex min-h-svh flex-col px-6 pb-10 pt-24 md:px-[2.5vw] md:pb-[3vw] md:pt-[4vw]">
+            <div className="relative z-10 flex min-h-svh flex-col px-3 pb-10 pt-14 md:px-[2.5vw] md:pb-[3vw] md:pt-[4vw]">
                 <div className="animate-fade-up flex items-start justify-between gap-6 md:gap-[2vw]">
                     <Link
                         href="/"
@@ -50,7 +50,7 @@ export default function ProjectHero({ project }) {
                         {project.index}
                     </p>
 
-                    <h1 className="animate-fade-up-delayed mt-6 font-display leading-none font-bold text-gradient md:mt-[1.6vw] md:text-[4vw]!">
+                    <h1 className="animate-fade-up-delayed mt-6 font-display leading-none font-bold text-gradient md:mt-[1.6vw] text-[28px]! md:text-[4vw]!">
                         {project.titleLines.map((line, index) => (
                             <span key={line} className="block">
                                 {line}
@@ -64,7 +64,7 @@ export default function ProjectHero({ project }) {
                         ))}
                     </h1>
 
-                    <p className="animate-fade-up-delayed mt-5 font-display text-text md:mt-[1.2vw]">
+                    <p className="animate-fade-up-delayed mt-5 font-display text-text text-[12px]! md:mt-[1.2vw]">
                         {project.subtitle}
                     </p>
 
@@ -72,7 +72,7 @@ export default function ProjectHero({ project }) {
                         {project.tags.map((tag) => (
                             <li
                                 key={tag}
-                                className="rounded-full border border-text/70 px-3 py-1.5 text-text md:px-[0.9vw] md:py-[0.35vw] md:text-[0.75vw]!"
+                                className="rounded-full border border-text/70 px-3 py-1 text-text md:px-[0.9vw] md:py-[0.35vw] text-[12px]! md:text-[0.75vw]!"
                             >
                                 {tag}
                             </li>
