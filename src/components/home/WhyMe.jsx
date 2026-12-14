@@ -26,7 +26,7 @@ export default function WhyMe() {
                         Available for work
                     </small>
                     <p className="mt-1 font-semibold text-text md:mt-[0.3vw]">
-                        One developer, every layer.
+                        Design and code, one person.
                     </p>
                 </div>
             </div>
@@ -45,10 +45,10 @@ export default function WhyMe() {
             <div className="mt-12 grid grid-cols-1 gap-4 md:mt-[4vw] md:grid-cols-4 md:grid-rows-2 md:gap-[0.8vw] md:min-h-[32vw] md:[grid-template-areas:'shipped_access_access_open'_'shipped_response_flexible_open']">
                 <article className="flex flex-col items-center justify-between overflow-hidden rounded-lg bg-card bg-[url('/ship.png')] bg-cover bg-center bg-no-repeat px-6 py-12 text-center md:rounded-[0.6vw] md:px-[1.6vw] md:py-[2vw] md:[grid-area:shipped]">
                     <small className="font-sans tracking-[0.18em] text-text uppercase">
-                        Adnan Yar*
+                        Aiza Shafqat*
                     </small>
                     <p className="mt-6 font-display text-[3.2rem]! font-bold leading-none text-text md:mt-[1.6vw] md:text-[4.4vw]!">
-                        30 +
+                        5 +
                     </p>
                     <p className="mt-2 font-display font-semibold text-text md:mt-[0.4vw] md:text-[1.4vw]!">
                         Project Shipped
@@ -58,7 +58,7 @@ export default function WhyMe() {
                         aria-hidden="true"
                     />
                     <p className="mt-4 max-w-[16rem] text-text md:mt-[1vw] md:max-w-[12vw]">
-                        Across web, SaaS, CRMs, and AI-driven products.
+                        Across React, Next.js, and Figma-driven product UI.
                     </p>
                 </article>
 

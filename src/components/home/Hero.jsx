@@ -35,30 +35,30 @@ export default function Hero() {
           </small>
 
           <h5 className="font-display font-semibold leading-none text-text">
-            Fullstack Developer
+            Frontend Developer &amp; UI/UX Designer
           </h5>
 
           <ul className="mt-5 font-sans text-text md:mt-[1vw]">
-            <li className="font-semibold">Based In Pakistan</li>
+            <li className="font-semibold">Based in Netherlands</li>
             <li className="font-semibold">Remote, worldwide</li>
-            <li className="font-semibold">4+ yrs · 30+ projects</li>
+            <li className="font-semibold">React · Next.js · Figma</li>
           </ul>
         </div>
 
         <div className="mt-auto pt-16 md:pt-[4vw]">
           <h1 className="animate-fade-up-delayed font-display font-bold leading-none uppercase text-gradient">
             <span className="block">
-              Software
+              Interfaces
               <span className="hero-accent-square" aria-hidden="true" />
             </span>
             <span className="block">Built to</span>
-            <span className="block">Actually ship</span>
+            <span className="block">Actually feel</span>
           </h1>
         </div>
       </div>
 
       <p className="animate-fade-in pointer-events-none absolute right-0 bottom-[18%] z-10 hidden translate-x-[42%] rotate-90 font-mono text-[10px] tracking-[0.35em] text-text uppercase sm:block md:text-[0.7vw] md:tracking-[0.35em]">
-        Adnan Yar 2026
+        Aiza Shafqat 2026
       </p>
     </section>
   );

@@ -18,10 +18,10 @@ const PARALLEL_REQUESTS = 8;
 const STILL_FRAME = 90;
 
 const STATS = [
-  "30+ projects delivered",
-  "10+ technologies",
-  "100% remote ready",
-  "4+ years experience",
+  "5+ Projects Delivered",
+  "10+ Technologies",
+  "100% Remote Ready",
+  "1+ Years Experience",
 ];
 
 const frameSrc = (index, width) =>
@@ -175,8 +175,8 @@ export default function TrackRecord() {
         </h2>
 
         <p className="mt-5 max-w-md text-text md:mt-[1.2vw] md:max-w-[34vw]">
-          Four years in, thirty-plus projects shipped — the short version before
-          you keep scrolling.
+          Responsive React and Next.js interfaces — from Figma to shipped
+          screens. The short version before you keep scrolling.
         </p>
       </div>
 
@@ -190,15 +190,29 @@ export default function TrackRecord() {
           ref={canvasRef}
           width={FRAME_WIDTH}
           height={FRAME_HEIGHT}
-          className="mx-auto h-auto w-full max-w-5xl mix-blend-screen md:max-w-[72vw]"
+          className="mx-auto h-auto w-full max-w-5xl mix-blend-screen opacity-35 md:max-w-[72vw]"
           aria-hidden="true"
         />
 
-        <ul className="sr-only">
-          {STATS.map((stat) => (
-            <li key={stat}>{stat}</li>
-          ))}
-        </ul>
+        {/* Baked frame text still says 4+/30+ — cover it with the live stats. */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 -translate-y-1/2 px-6 md:px-[2.5vw]">
+          <ul className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-[2rem] border border-border/80 bg-background/92 px-5 py-5 shadow-[0_0_80px_rgba(0,0,0,0.55)] backdrop-blur-md md:max-w-[72vw] md:gap-x-[2.2vw] md:rounded-[999px] md:px-[2.4vw] md:py-[1.4vw]">
+            {STATS.map((stat, index) => (
+              <li
+                key={stat}
+                className="flex items-center gap-5 font-display text-sm font-semibold tracking-wide text-text md:gap-[2.2vw] md:text-[1.15vw]"
+              >
+                {index > 0 && (
+                  <span
+                    className="hidden h-1 w-1 rounded-full bg-primary sm:block md:h-[0.35vw] md:w-[0.35vw]"
+                    aria-hidden="true"
+                  />
+                )}
+                <span>{stat}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div
           ref={hintsRef}

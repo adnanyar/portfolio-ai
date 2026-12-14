@@ -107,7 +107,7 @@ export default function Process() {
                         Available for work
                     </small>
                     <p className="mt-1 font-semibold text-text md:mt-[0.3vw]">
-                        One developer, every layer.
+                        Design and code, one person.
                     </p>
                 </div>
             </div>
@@ -212,20 +212,11 @@ export default function Process() {
                     <BookCallButton className="mt-8 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[2vw] md:gap-[0.55vw] md:px-[1.6vw] md:py-[0.7vw]" />
                 </div>
 
-                <div className="flex items-center gap-4 md:max-w-[22vw] md:gap-[1vw]">
-                    <Image
-                        src="/dp.svg"
-                        alt="Adnan Yar"
-                        width={74}
-                        height={74}
-                        className="size-16 shrink-0 rounded-full md:size-[4.2vw]"
-                    />
-                    <div>
-                        <p className="font-display font-semibold text-text">Adnan Yar</p>
-                        <p className="mt-1 text-muted md:mt-[0.25vw]">
-                            You work directly with me from the first call to launch.
-                        </p>
-                    </div>
+                <div className="md:max-w-[22vw]">
+                    <p className="font-display font-semibold text-text">Aiza Shafqat</p>
+                    <p className="mt-1 text-muted md:mt-[0.25vw]">
+                        You work directly with me from the first call to launch.
+                    </p>
                 </div>
             </div>
         </section>

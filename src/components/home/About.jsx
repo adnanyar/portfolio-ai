@@ -1,8 +1,3 @@
-import Image from "next/image";
-
-const PORTRAIT =
-    "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/image.png_2K_202609060227.jpeg";
-
 export default function About() {
     return (
         <section
@@ -27,63 +22,52 @@ export default function About() {
                         Available for work
                     </small>
                     <p className="mt-1 font-semibold text-text md:mt-[0.3vw]">
-                        The person behind the code.
+                        The person behind the pixels.
                     </p>
                 </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 items-start gap-10 md:mt-[3.5vw] md:grid-cols-2 md:gap-[4vw]">
-                <div>
-                    <h2 className="font-display font-bold uppercase leading-[1.05]">
-                        <span className="block text-text">Hey, I am</span>
-                        <span className="block text-primary">
-                            Adnan Yar
-                            <span className="hero-accent-square" aria-hidden="true" />
-                        </span>
-                    </h2>
+            <div className="mt-12 md:mt-[3.5vw] md:max-w-[48vw]">
+                <h2 className="font-display font-bold uppercase leading-[1.05]">
+                    <span className="block text-text">Hey, I am</span>
+                    <span className="block text-primary">
+                        Aiza Shafqat
+                        <span className="hero-accent-square" aria-hidden="true" />
+                    </span>
+                </h2>
 
-                    <div className="mt-8 space-y-4 leading-relaxed text-text md:mt-[2vw] md:max-w-[40vw] md:space-y-[1.1vw]">
-                        <p>
-                            I&apos;m a full-stack developer &amp; Software Engineer with 4+
-                            years of experience and 30+ shipped projects. Everything from
-                            small brand sites to full SaaS platforms.
-                        </p>
-                        <p>
-                            I like working across the whole stack because it means I can
-                            solve the actual problem, not just the piece someone assigned me.
-                            I&apos;ve built exam systems, payroll platforms, CRMs, animated
-                            marketing sites, and AI-powered tools — and I pick up new tools
-                            fast when a project needs them.
-                        </p>
-                        <p>
-                            Outside of client work, I&apos;m usually breaking my own code on
-                            purpose, just to understand it better.
-                        </p>
-                    </div>
-
-                    <p className="mt-6 font-mono text-primary md:mt-[1.6vw]">
-                        // compiled over 4+ years, 30+ projects
+                <div className="mt-8 space-y-4 leading-relaxed text-text md:mt-[2vw] md:space-y-[1.1vw]">
+                    <p>
+                        I&apos;m a Frontend Developer with hands-on experience building
+                        responsive, accessible web applications in React, Next.js,
+                        JavaScript, HTML5, and CSS3 — backed by a strong UI/UX background
+                        in Figma and design systems.
                     </p>
-
-                    <a
-                        href="/Adnan_Yar_Full_Stack_Engineer.pdf"
-                        download="Adnan_Yar_Full_Stack_Engineer.pdf"
-                        className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[2vw] md:gap-[0.55vw] md:px-[1.6vw] md:py-[0.7vw]"
-                    >
-                        Download My Resume
-                        <span aria-hidden="true">→</span>
-                    </a>
+                    <p>
+                        I translate wireframes and high-fidelity prototypes into clean,
+                        reusable components, integrate REST APIs, and optimize client-side
+                        performance. From ChatterLabHub CRM to AI product UI, I combine
+                        Computer Science fundamentals with end-to-end product thinking.
+                    </p>
+                    <p>
+                        I collaborate closely with engineering and design teams to ship
+                        intuitive, user-centered web products — and keep iterating until
+                        the interface feels right.
+                    </p>
                 </div>
 
-                <div className="relative aspect-square overflow-hidden">
-                    <Image
-                        src={PORTRAIT}
-                        alt="Adnan Yar"
-                        fill
-                        sizes="(max-width: 787px) 100vw, 50vw"
-                        className="object-cover"
-                    />
-                </div>
+                <p className="mt-6 font-mono text-primary md:mt-[1.6vw]">
+                    // React · Next.js · Figma · accessible UI
+                </p>
+
+                <a
+                    href="/Aiza_Shafqat_Resume.pdf"
+                    download="Aiza_Shafqat_Resume.pdf"
+                    className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[2vw] md:gap-[0.55vw] md:px-[1.6vw] md:py-[0.7vw]"
+                >
+                    Download My Resume
+                    <span aria-hidden="true">→</span>
+                </a>
             </div>
         </section>
     );

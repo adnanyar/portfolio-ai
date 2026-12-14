@@ -1,10 +1,4 @@
-import { EMAIL } from "@/data/contact";
-
-const SOCIALS = [
-    { label: "Github", href: "https://github.com/adnanyar" },
-    { label: "Linkedin", href: "https://www.linkedin.com/in/adnanyar" },
-    { label: "Upwork", href: "https://www.upwork.com/freelancers/adnanyar?mp_source=share" },
-];
+import { EMAIL, SOCIALS } from "@/data/contact";
 
 export default function Footer() {
     const year = new Date().getFullYear();
@@ -80,7 +74,7 @@ export default function Footer() {
 
                 <div className="md:text-right">
                     <p className="text-text">
-                        © {year} Adnan Yar. All rights reserved.
+                        © {year} Aiza Shafqat. All rights reserved.
                     </p>
                     <p className="mt-1 text-muted md:mt-[0.25vw]">
                         Designed &amp; built by me.

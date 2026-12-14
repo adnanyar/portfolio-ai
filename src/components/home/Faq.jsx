@@ -1,23 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { BookCallButton } from "@/components/contact/BookCall";
-
-const PORTRAIT =
-    "https://ik.imagekit.io/avonpbsnr/adnan%20portfolio/image.png_2K_202609060227.jpeg";
 
 const FAQS = [
     {
         question:
-            "Can you really handle the whole project yourself — design to deployment?",
+            "Can you really handle design and front-end yourself — Figma to shipped UI?",
         answer:
-            "Yes. Frontend, backend, database, and deployment — all handled by one person. No hand-offs between specialists, no lost context along the way.",
+            "Yes. I design in Figma and build in React and Next.js — wireframes, prototypes, and production UI stay with one person so intent is not lost in handoff.",
     },
     {
         question: "How do I know the work will actually get delivered?",
         answer:
-            "I've shipped 30+ projects across web apps, SaaS, CRMs, and AI-driven products. You get direct access and regular updates throughout — not silence until the deadline.",
+            "I've shipped responsive, accessible frontends — including CRM views and AI product UI — with REST API integration and regular updates throughout. Not silence until the deadline.",
     },
     {
         question: "What if I don't have a clear plan yet?",
@@ -91,16 +87,7 @@ export default function Faq() {
                 <div>
 
                     <div>
-                        <div className="relative size-20 overflow-hidden md:size-[5.5vw]">
-                            <Image
-                                src={PORTRAIT}
-                                alt="Adnan Yar"
-                                fill
-                                sizes="(max-width: 787px) 80px, 6vw"
-                                className="object-cover"
-                            />
-                        </div>
-                        <p className="mt-5 block text-muted uppercase font-display md:text-[1.4vw]!">
+                        <p className="block text-muted uppercase font-display md:text-[1.4vw]!">
                             Got questions?
                         </p>
                         <p className="mt-1 font-display font-semibold uppercase text-text md:mt-[0.3vw] md:text-[1.4vw]!">
@@ -175,20 +162,11 @@ export default function Faq() {
                     <BookCallButton className="mt-8 inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-primary px-6 py-3 font-sans font-semibold text-background md:mt-[2vw] md:gap-[0.55vw] md:px-[1.6vw] md:py-[0.7vw]" />
                 </div>
 
-                <div className="flex items-center gap-4 md:max-w-[22vw] md:gap-[1vw]">
-                    <Image
-                        src="/dp.svg"
-                        alt="Adnan Yar"
-                        width={74}
-                        height={74}
-                        className="size-16 shrink-0 rounded-full md:size-[4.2vw]"
-                    />
-                    <div>
-                        <p className="font-display font-semibold text-text">Adnan Yar</p>
-                        <p className="mt-1 text-muted md:mt-[0.25vw]">
-                            You work directly with me from the first call to launch.
-                        </p>
-                    </div>
+                <div className="md:max-w-[22vw]">
+                    <p className="font-display font-semibold text-text">Aiza Shafqat</p>
+                    <p className="mt-1 text-muted md:mt-[0.25vw]">
+                        You work directly with me from the first call to launch.
+                    </p>
                 </div>
             </div>
         </section>

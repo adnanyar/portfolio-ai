@@ -15,7 +15,7 @@ export default function Header() {
           href="/"
           className="text-wipe group flex items-start gap-2 font-mono text-sm uppercase tracking-[0.08em] md:gap-[0.5vw] md:text-[1vw]"
         >
-          Adnan Yar
+          Aiza Shafqat
           <span
             className="size-1.5 shrink-0 bg-text transition-colors duration-[450ms] group-hover:bg-primary md:size-[0.35vw]"
             aria-hidden="true"

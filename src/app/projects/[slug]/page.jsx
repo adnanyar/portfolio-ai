@@ -22,7 +22,7 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${project.title} — Adnan Yar`,
+    title: `${project.title} — Aiza Shafqat`,
     description: project.subtitle,
   };
 }

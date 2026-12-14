@@ -82,7 +82,7 @@ export default function ProjectHero({ project }) {
             </div>
 
             <p className="animate-fade-in pointer-events-none absolute right-0 bottom-[18%] z-10 hidden translate-x-[42%] rotate-90 font-mono text-[10px] tracking-[0.35em] text-text uppercase sm:block md:text-[0.7vw] md:tracking-[0.35em]">
-                Adnan Yar 2026
+                Aiza Shafqat 2026
             </p>
         </section>
     );

@@ -23,8 +23,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata = {
-  title: "Adnan Yar — Fullstack Developer",
-  description: "Software built to actually ship.",
+  title: "Aiza Shafqat — Frontend Developer & UI/UX Designer",
+  description:
+    "Responsive, accessible web apps in React and Next.js — designed in Figma, built for users.",
 };
 
 export default function RootLayout({ children }) {

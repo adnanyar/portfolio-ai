@@ -64,8 +64,8 @@ export default function Projects() {
                 </h2>
 
                 <p className="mt-5 max-w-md text-text md:mt-[1.2vw] md:max-w-[34vw]">
-                    Four years in, thirty-plus projects shipped — the short version before
-                    you keep scrolling.
+                    Responsive React and Next.js interfaces — from Figma to
+                    shipped screens. The short version before you keep scrolling.
                 </p>
             </div>
 
